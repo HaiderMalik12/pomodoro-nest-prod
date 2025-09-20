@@ -1,10 +1,11 @@
-import {  Module } from '@nestjs/common';
+import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { UsersModule } from './users/users.module';
+import { PomodoroSessionModule } from './pomodoro-session/pomodoro-session.module';
 
 @Module({
   imports: [
@@ -13,7 +14,7 @@ import { UsersModule } from './users/users.module';
       envFilePath: '.env', // Path to your .env file
     }),
     TypeOrmModule.forRootAsync({
-      imports : [ConfigModule],
+      imports: [ConfigModule],
       useFactory: async (config: ConfigService) => {
         // console.log('Database configuration:', {
         //   host: config.get<string>('DB_HOST'),
@@ -32,10 +33,12 @@ import { UsersModule } from './users/users.module';
           synchronize: true, // Set to false in production
         };
       },
-      inject: [ConfigService]
+      inject: [ConfigService],
     }),
     AuthModule,
-    UsersModule],
+    UsersModule,
+    PomodoroSessionModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
